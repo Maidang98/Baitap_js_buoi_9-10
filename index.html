@@ -1,33 +1,196 @@
-<!doctype html>
-<html lang="en" data-bs-theme="light">
-    <head>
-        <title>Title</title>
-        <!-- Required meta tags -->
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý nhân viên</title>
 
-        <!-- Bootstrap CSS v5.3.8 -->
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-            crossorigin="anonymous"
-        />
-    </head>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <body>
-        <header>
-            <!-- place navbar here -->
-        </header>
-        <main></main>
-        <footer>
-            <!-- place footer here -->
-        </footer>
-        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
-        <script
-            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-            crossorigin="anonymous"
-        ></script>
-    </body>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <nav id="sidebar">
+    <h3 id="sidebarTitle">
+        <span class="full">Bootstrap Sidebar</span>
+        <span class="short">BS</span>
+      </h3>    
+    <ul class="components">
+      <li class="active"><a href="#"><i class="fa-solid fa-home"></i> Home</a></li>
+      <li><a href="#"><i class="fa-solid fa-briefcase"></i> About</a></li>
+      <li><a href="#"><i class="fa-solid fa-file"></i> Pages</a></li>      
+      <li><a href="#"><i class="fa fa-link"></i> Portfolio</a></li>
+      <li class="active-light"><a href="#"><i class="fa-solid fa-paperclip"></i> FAQ</a></li>
+      <li><a href="#"><i class="fa-solid fa-paper-plane"></i> Contact</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+        <a href="#" class="btn btn-light w-100 mb-2">
+            Download source
+        </a>      
+        <a href="https://www.nbcnews.com/" class="btn btn-outline-light w-100">
+            Back to article
+        </a>    
+    </div>
+  </nav>
+
+
+
+  <div id="content">
+
+    <nav class="navbar bg-white rounded p-3 mb-3 shadow-sm">
+        <button id="toggleSidebar" class="btn btn-info">Toggle Sidebar</button>    
+    </nav>
+
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+        <h3 class="text-primary">Danh sách nhân viên</h3>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+          Thêm nhân viên
+        </button>
+      </div>
+
+      <div class="input-group mb-3">
+        <input type="text" id="searchName" class="form-control" placeholder="Loại nhân viên">
+        <span class="input-group-text">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+      </div>
+
+        <table class="table table-bordered text-center">
+          <thead>
+            <tr>
+              <th>Tài khoản <i class="fa-solid fa-arrow-up"></i></th>
+              <th>Họ tên</th>
+              <th>Email</th>
+              <th>Ngày làm</th>
+              <th>Chức vụ</th>
+              <th>Tổng lương</th>
+              <th>Xếp loại</th>
+              <th><i class="fa-solid fa-gear"></i></th>            </tr>
+          </thead>
+          <tbody id="tableDanhSach"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+
+      <h4 class="text-center mb-3">Thông tin nhân viên</h4>
+
+      <div class="mb-2">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+          <input id="tbTKNV" class="form-control" placeholder="Tài khoản">
+        </div>
+        <span id="tbTKNV_error" class="text-danger"></span>
+      </div>
+      
+      <div class="mb-2">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-id-card"></i></span>
+          <input id="tbTen" class="form-control" placeholder="Họ và tên">
+        </div>
+        <span id="tbTen_error" class="text-danger"></span>
+      </div>
+
+      <div class="mb-2">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+          <input id="tbEmail" class="form-control" placeholder="Email">
+        </div>
+        <span id="tbEmail_error" class="text-danger"></span>
+      </div>
+
+      <div class="mb-2">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-key"></i></span>
+          <input id="tbMatKhau" type="password" class="form-control" placeholder="Mật khẩu">
+        </div>
+        <span id="tbMatKhau_error" class="text-danger"></span>
+      </div>
+
+      <div class="mb-2">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-calendar"></i></span>
+          <input id="tbNgay" class="form-control" placeholder="Ngày làm">
+          <span class="input-group-text"><i class="fa-solid fa-calendar-days"></i></span>
+        </div>
+        <span id="tbNgay_error" class="text-danger"></span>
+      </div>
+      
+      <div class="mb-2">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-money-bill"></i></span>
+          <input id="tbLuongCB" class="form-control" placeholder="Lương cơ bản">
+        </div>
+        <span id="tbLuongCB_error" class="text-danger"></span>
+      </div>
+      
+        <div class="mb-2">
+            <div class="input-group">
+            <span class="input-group-text"><i class="fa-solid fa-briefcase"></i></span>
+            <select id="tbChucVu" class="form-control">
+                <option>Chọn chức vụ</option>
+                <option>Sếp</option>
+                <option>Trưởng phòng</option>
+                <option>Nhân viên</option>
+            </select>
+            </div>
+            <span id="tbChucVu_error" class="text-danger"></span>
+        </div>
+        
+        <div class="mb-2">
+            <div class="input-group">
+            <span class="input-group-text"><i class="fa-solid fa-clock"></i></span>
+            <input id="tbGiolam" class="form-control" placeholder="Giờ làm">
+            </div>
+            <span id="tbGiolam_error" class="text-danger"></span>
+        </div>
+
+      <div class="text-center mt-3 d-flex justify-content-between">
+  
+        <button id="btnThemNV" class="btn btn-success">
+          <i class="fa-solid fa-user-plus"></i> Thêm người dùng
+        </button>
+      
+        <button id="btnCapNhat" class="btn btn-primary">
+          <i class="fa-solid fa-pen"></i> Cập nhật
+        </button>
+      
+        <button class="btn btn-danger" data-bs-dismiss="modal">
+          <i class="fa-solid fa-xmark"></i> Đóng
+        </button>
+      
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script src="main.js"></script>
+
+</body>
 </html>
